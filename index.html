@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meana AI · Assistant IA pour garages, concessions et marchands VO</title>
+<meta name="description" content="Meana répond à vos clients en 2 minutes, 24h/24, relance les acheteurs et cale les essais et rendez-vous atelier. Pour garages, concessions et marchands VO. Essai 14 jours, sans engagement.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Meana AI · Plus aucun client sans réponse"><meta property="og:description" content="L'assistante IA des garages, concessions et marchands VO : vente et atelier."><meta property="og:image" content="https://meana.fr/og-image.jpg"><meta property="og:url" content="https://meana.fr/"><meta property="og:type" content="website">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d0e);--soft:light-dark(#f6f7f7,#131617);--ink:light-dark(#0b0d0e,#f2f4f4);--mut:light-dark(#5b6266,#a3abaf);--line:light-dark(#e7e9ea,#24292b);--card:light-dark(#fff,#15191a);--btn:light-dark(#0b0d0e,#f2f4f4);--btnt:light-dark(#fff,#0b0d0e);--a1:#0e8f6e;--a2:#22b8a0;--aink:light-dark(#0b7a5e,#3fd1b4);--asoft:light-dark(#e8f6f1,#0f2a23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand,.kpi b,.price b{font-family:"Inter Tight",Inter,sans-serif;margin:0;letter-spacing:-.025em}
+h2{font-size:clamp(30px,4.4vw,50px);line-height:1.05;font-weight:700;margin-bottom:16px}
+h3{font-size:20px;line-height:1.25;font-weight:600;margin-bottom:8px}
+p{margin:0 0 12px}a{color:inherit}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+.grad{background:linear-gradient(95deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;transition:transform .15s,box-shadow .15s}
+.btn.k{background:var(--btn);color:var(--btnt)}.btn.k:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.btn.l{background:var(--card);border-color:var(--line);color:var(--ink)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--a2);outline-offset:3px}
+.lab{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--aink);margin-bottom:14px}
+.lab::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--a2)}
+.mut{color:var(--mut)}.small{font-size:13px;color:var(--mut)}
+section{padding:96px 0}
+.head{max-width:720px;margin-bottom:48px}.head p{font-size:18px;color:var(--mut)}
+.center{text-align:center;margin-inline:auto}
+.navw{position:sticky;top:12px;z-index:20;padding:0 12px}
+nav{max-width:1200px;margin:12px auto 0;display:flex;align-items:center;gap:8px;min-height:62px;padding:8px 8px 8px 18px;border-radius:999px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;text-decoration:none;margin-right:auto}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav ul a{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:500;color:var(--mut)}
+nav ul a:hover{color:var(--ink);background:var(--soft)}
+nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+.login{font-size:15px;font-weight:500;text-decoration:none;padding:10px 12px;color:var(--mut)}
+@media(max-width:940px){nav ul,.login{display:none}}
+.hero{padding:72px 0 40px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 80% 10%,color-mix(in srgb,var(--a2) 16%,transparent),transparent 70%),radial-gradient(40% 40% at 5% 30%,color-mix(in srgb,var(--a1) 10%,transparent),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 60% at 50% 0%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(70% 60% at 50% 0%,#000 20%,transparent 75%);opacity:.6;pointer-events:none}
+.hero .w{position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;text-decoration:none;margin-bottom:28px}
+.pill b{background:var(--asoft);color:var(--aink);font-weight:600;padding:3px 10px;border-radius:999px;font-size:13px;flex:none}
+.hero h1{font-size:clamp(40px,6.6vw,76px);line-height:1;font-weight:800;max-width:14ch;margin-bottom:24px}
+.hero .sub{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:40em;margin-bottom:32px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mut);list-style:none;padding:0;margin:0}
+.trust li{display:flex;align-items:center;gap:8px}
+.shot{position:relative;margin-top:64px;padding-bottom:60px}
+.win{border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:0 40px 80px -20px rgba(10,30,25,.25),0 0 0 8px color-mix(in srgb,var(--soft) 70%,transparent);overflow:hidden}
+.bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--soft)}
+.bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.bar span{margin-left:14px;font-size:12px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px 12px}
+.app{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:440px}
+.side{border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.side .brand{font-size:17px;margin:0 6px 18px}
+.side a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;text-decoration:none;color:var(--mut)}
+.side a.on{background:var(--soft);color:var(--ink);font-weight:600}
+.side a em{margin-left:auto;font-style:normal;font-size:12px;background:var(--asoft);color:var(--aink);border-radius:999px;padding:0 8px;font-weight:600}
+.main{padding:22px 290px 22px 22px;display:flex;flex-direction:column;gap:18px}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.mh h3{font-size:19px;margin:0}
+.seg{display:flex;background:var(--soft);border-radius:10px;padding:3px;font-size:13px}
+.seg span{padding:5px 12px;border-radius:8px;color:var(--mut)}.seg span.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi small{font-size:12.5px;color:var(--mut);display:block}
+.kpi b{font-size:26px;font-weight:700;display:block;margin:4px 0 2px;white-space:nowrap}
+.kpi span{font-size:12px;color:var(--aink);font-weight:600}
+.leads{border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13.5px}
+.row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) 90px minmax(0,1.2fr);gap:12px;align-items:center;padding:11px 14px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0;background:var(--soft);font-size:12px;color:var(--mut);font-weight:500}
+.who{display:flex;align-items:center;gap:10px}
+.av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;flex:none}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.st.g{background:var(--asoft);color:var(--aink)}.st.b{background:light-dark(#eef2ff,#1c2140);color:light-dark(#3949ab,#9fa8ff)}.st.y{background:light-dark(#fff6e0,#2e2610);color:light-dark(#9a6b00,#f0c45a)}
+.ch{font-size:12.5px;color:var(--mut)}
+.phone{position:absolute;right:28px;top:-450px;z-index:3;width:282px;border-radius:54px;padding:3px;background:linear-gradient(145deg,#e4e6e9,#9a9ea4 30%,#d9dbde 52%,#7d8187 78%,#c8cbcf);box-shadow:0 40px 70px -15px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.5)}.phone::before,.phone::after{content:"";position:absolute;width:3px;border-radius:2px;background:linear-gradient(#a3a7ad,#7d8187)}.phone::before{left:-3px;top:118px;height:56px;box-shadow:0 70px 0 #8d9197}.phone::after{right:-3px;top:150px;height:80px}
+.scr{position:relative;background:#f4f6f6;color:#0b0d0e;border-radius:51px;overflow:hidden;border:7px solid #050607}.scr::before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:86px;height:25px;border-radius:20px;background:#050607;z-index:2}.sb{display:grid;grid-template-columns:1fr 96px 1fr;align-items:center;height:40px;padding:3px 20px 0 24px;background:#fff;font:600 13px/1 Inter,system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap}.scr::after{content:"";position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:104px;height:4px;border-radius:3px;background:#0b0d0e;opacity:.85}.sb i{display:flex;gap:4px;align-items:center;justify-content:flex-end;font-style:normal;min-width:0}.sb i svg{flex:none}
+.ph{background:#fff;padding:4px 14px 9px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #e7e9ea;font-size:13px;line-height:1.2}.ph .av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;background:#e8f6f1;box-shadow:inset 0 0 0 1px #cdebe1}
+.ph b{display:block;font-size:13.5px;line-height:1.15;margin-bottom:1px}.ph span{font-size:11.5px;color:#0b7a5e}
+.msgs{padding:12px;display:flex;flex-direction:column;gap:7px;font-size:12.5px;line-height:1.4;min-height:300px}
+.miss{display:flex;gap:9px;align-items:center;background:#fff;border:1px solid #f3d0c8;border-radius:12px;padding:8px 10px;font-size:11.5px;color:#5b6266;line-height:1.3}.miss i{width:26px;height:26px;border-radius:50%;background:#d4553f;display:grid;place-items:center;flex:none}.miss b{display:block;color:#0b0d0e;font-size:12.5px}
+.ev{align-self:center;font-size:11px;color:#5b6266;background:#e8ebec;padding:3px 10px;border-radius:999px;text-align:center}
+.m{max-width:86%;padding:8px 11px;border-radius:14px}
+.m.ia{background:#fff;border:1px solid #e3e6e7;align-self:flex-start;border-bottom-left-radius:4px}
+.m.cl{background:#0b0d0e;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.done{display:flex;gap:9px;align-items:center;background:#e8f6f1;border:1px solid #bfe7da;border-radius:12px;padding:9px 10px;font-size:12px;color:#0b0d0e}
+.done i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#0e8f6e,#22b8a0);display:grid;place-items:center;flex:none}
+.toast{position:absolute;left:-14px;bottom:60px;display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 20px 40px -10px rgba(0,0,0,.2);font-size:13.5px}
+.toast i{width:36px;height:36px;border-radius:10px;background:var(--asoft);display:grid;place-items:center;flex:none}
+.toast b{display:block;font-size:14px}
+.cap{text-align:center;margin-top:28px}
+@media(max-width:1000px){.toast{display:none}.main{padding:22px}.phone{position:relative;right:auto;top:auto;margin:-60px auto 0;width:min(300px,92%)}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr);min-height:0}.side{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr) auto}.row>:nth-child(2),.row>:nth-child(3){display:none}.main{padding:16px}}
+.logos{padding:40px 0 24px}
+.logos p{text-align:center;font-size:14px;color:var(--mut);margin-bottom:18px}
+.lg{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.lg span{border:1px dashed var(--line);border-radius:12px;padding:12px 22px;font-size:13px;color:var(--mut)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.lane{border-radius:24px;padding:28px;border:1px solid var(--line);background:var(--card)}
+.lane.good{background:linear-gradient(160deg,var(--asoft),var(--card) 70%);border-color:color-mix(in srgb,var(--a2) 35%,var(--line))}
+.tl{list-style:none;padding:0;margin:20px 0 0;position:relative}
+.tl::before{content:"";position:absolute;left:63px;top:14px;bottom:14px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:48px 20px minmax(0,1fr);gap:0 10px;align-items:start;padding:10px 0}
+.tl time{font-family:"Inter Tight";font-weight:600;font-size:15px;text-align:right}
+.tl .d{width:12px;height:12px;border-radius:50%;margin:6px 0 0 4px;background:var(--mut);position:relative;z-index:1;box-shadow:0 0 0 3px var(--card)}
+.good .tl .d{background:var(--a2)}
+.bad .tl li:last-child .d{background:#d4553f}
+.tl span{color:var(--mut)}.tl strong{color:var(--ink);font-weight:600}
+@media(max-width:820px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.prod{border:1px solid var(--line);border-radius:24px;background:var(--card);overflow:hidden;display:flex;flex-direction:column}
+.prod .viz{height:200px;background:var(--soft);border-bottom:1px solid var(--line);display:grid;place-items:center;padding:20px;position:relative;overflow:hidden}
+.prod .tx{padding:24px}
+.prod .tag{font-size:13px;font-weight:600;color:var(--aink);margin-bottom:8px;display:block}
+.prod p{color:var(--mut);margin:0}
+@media(max-width:900px){.prods{grid-template-columns:minmax(0,1fr)}}
+.call{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;width:min(260px,100%);box-shadow:0 10px 30px -10px rgba(0,0,0,.15)}
+.call .top{display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.35}
+.wave{display:flex;align-items:center;gap:3px;height:44px;margin-top:12px}.wave i{display:block;min-height:6px}
+.wave i{flex:1;border-radius:3px;background:linear-gradient(var(--a1),var(--a2))}
+.bub{display:flex;flex-direction:column;gap:6px;width:min(250px,100%);font-size:12.5px;line-height:1.4}
+.bub div{padding:8px 11px;border-radius:12px;max-width:88%}
+.bub .a{background:var(--card);border:1px solid var(--line);align-self:flex-start}
+.bub .c{background:var(--btn);color:var(--btnt);align-self:flex-end}
+.ad{background:var(--card);border:1px solid var(--line);border-radius:16px;width:min(260px,100%);overflow:hidden;font-size:12.5px;line-height:1.35;box-shadow:0 10px 30px -10px rgba(0,0,0,.15)}
+.ad .im{height:70px;background:linear-gradient(135deg,light-dark(#e6ebec,#22292b),light-dark(#cfd8da,#2d3638));display:grid;place-items:center}
+.ad .b{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.newb{position:absolute;top:18px;right:18px;background:var(--a1);color:#fff;font-weight:700;font-size:12px;border-radius:999px;padding:3px 10px}
+.sell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.sell ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
+.sell li{display:flex;gap:14px;align-items:flex-start}
+.chk{width:26px;height:26px;border-radius:50%;background:var(--asoft);display:grid;place-items:center;flex:none;margin-top:1px}
+.sell li b{display:block}
+.stack{background:var(--soft);border:1px solid var(--line);border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:12px}
+.meet{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--btn);color:var(--btnt);font-size:14px;line-height:1.35}
+.meet small{opacity:.7;display:block;font-size:12.5px}
+.nt{display:flex;gap:12px;align-items:center;padding:13px 15px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:13.5px;line-height:1.35;box-shadow:0 8px 22px -12px rgba(0,0,0,.2)}
+.nt i{width:34px;height:34px;border-radius:10px;background:var(--asoft);display:grid;place-items:center;flex:none}
+.nt b{display:block;font-size:14px}.nt time{margin-left:auto;font-size:12px;color:var(--mut);align-self:flex-start}
+@media(max-width:900px){.sell{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.step{padding:28px;border-radius:24px;border:1px solid var(--line);background:var(--card)}
+.num{width:40px;height:40px;border-radius:12px;background:var(--btn);color:var(--btnt);display:grid;place-items:center;font-family:"Inter Tight";font-weight:700;margin-bottom:20px}
+.step p{color:var(--mut);margin:0}
+.step .when{display:inline-block;margin-top:16px;font-size:13px;font-weight:600;color:var(--aink);background:var(--asoft);padding:4px 10px;border-radius:999px}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.why div{background:var(--card);padding:30px}
+.why svg{margin-bottom:18px}
+.why p{color:var(--mut);margin:0}
+@media(max-width:900px){.why{grid-template-columns:minmax(0,1fr)}}
+.ints{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:860px;margin:0 auto}
+.ints span{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:500}
+.ints i{width:10px;height:10px;border-radius:3px;flex:none}
+.sw{border-radius:28px;padding:44px;background:var(--soft);border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:28px;align-items:center}
+.sw h2{font-size:clamp(26px,3.2vw,38px);margin-bottom:10px}.sw p{color:var(--mut);margin:0;font-size:17px}
+@media(max-width:760px){.sw{grid-template-columns:minmax(0,1fr);padding:30px}}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.price{border:1px solid var(--line);border-radius:24px;padding:30px;background:var(--card);display:flex;flex-direction:column}
+.price.hi{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.price.hi .mut,.price.hi li{color:color-mix(in srgb,var(--btnt) 72%,transparent)}
+.price .top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:28px}
+.price h3{margin:0}
+.price .pop{font-size:12px;font-weight:600;background:linear-gradient(95deg,var(--a1),var(--a2));color:#fff;padding:4px 10px;border-radius:999px}
+.price b{font-size:46px;font-weight:700;display:block;margin:18px 0 6px;line-height:1}
+.price ul{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:10px;flex:1;font-size:15px;align-content:start}
+.price li{display:flex;gap:10px;color:var(--mut)}
+.price li::before{content:"";width:18px;height:18px;flex:none;margin-top:3px;border-radius:50%;background:var(--asoft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.5 2.5L13 6.5' fill='none' stroke='%230e8f6e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+.price .btn{justify-content:center}
+.price.hi .btn{background:var(--btnt);color:var(--btn)}
+@media(max-width:900px){.prices{grid-template-columns:minmax(0,1fr)}}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rev{border:1.5px dashed var(--line);border-radius:24px;padding:28px;color:var(--mut);display:flex;flex-direction:column;gap:14px;min-height:220px}
+.rev .ln{height:10px;border-radius:6px;background:var(--soft)}
+.rev .who2{display:flex;gap:10px;align-items:center;margin-top:auto;font-size:14px}
+.rev .ci{width:38px;height:38px;border-radius:50%;background:var(--soft);flex:none}
+@media(max-width:900px){.revs{grid-template-columns:minmax(0,1fr)}}
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:22px 0;font-weight:600;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--mut);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);margin:0 0 22px;max-width:60ch}
+@media(max-width:900px){.faq{grid-template-columns:minmax(0,1fr);gap:16px}}
+.cta{border-radius:32px;padding:72px 32px;text-align:center;background:#0b0d0e;color:#fff;position:relative;overflow:hidden;border:1px solid #24292b}
+.cta::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 70% at 50% 0%,rgba(34,184,160,.35),transparent 70%)}
+.cta>*{position:relative}
+.cta h2{max-width:20ch;margin:0 auto 16px}
+.cta p{color:rgba(255,255,255,.72);font-size:18px;max-width:38em;margin:0 auto 32px}
+.cta .btn.k{background:#fff;color:#0b0d0e}
+.cta .btn.l{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
+.cta .ctas{justify-content:center;margin:0}
+footer{padding:72px 0 40px;border-top:1px solid var(--line);margin-top:96px}
+.fg{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px}
+.fg h4{font-size:14px;margin:0 0 14px;font-weight:600}
+.fg ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
+.fg a{text-decoration:none;color:var(--mut)}.fg a:hover{color:var(--ink)}
+.fg .brand{color:var(--ink)}
+.legal a{color:inherit;text-decoration:none}.legal a:hover{text-decoration:underline}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+@media(max-width:760px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fg>div:first-child{grid-column:1/-1}}
+.kit{background:var(--soft);padding:56px 0;border-top:1px solid var(--line)}
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;margin-top:20px}
+.kg>div{border-radius:20px;min-height:150px;display:grid;place-items:center;border:1px solid var(--line)}
+.sws{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px;font-size:14px}
+.sws span{display:flex;align-items:center;gap:8px}.sws i{width:26px;height:26px;border-radius:8px;border:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+.msgs .m,.msgs .done{animation:pop .45s both}.msgs>:nth-child(2){animation-delay:.6s}.msgs>:nth-child(3){animation-delay:1.4s}.msgs>:nth-child(4){animation-delay:2.2s}.msgs>:nth-child(5){animation-delay:3s}.msgs>:nth-child(6){animation-delay:3.8s}.msgs .miss{animation:pop .45s both}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}}
+.wave i{animation:wv 1.2s ease-in-out infinite alternate}.wave i:nth-child(odd){animation-delay:.3s}.wave i:nth-child(3n){animation-delay:.6s}
+@keyframes wv{to{transform:scaleY(.45)}}
+.live{animation:bl 1.6s infinite}@keyframes bl{50%{opacity:.35}}
+}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e8f6e"/><stop offset="1" stop-color="#22b8a0"/></linearGradient>
+
+
+
+
+
+<linearGradient id="mgA" gradientUnits="userSpaceOnUse" x1="18" y1="86" x2="86" y2="14"><stop offset="0" stop-color="#035c45"/><stop offset=".35" stop-color="#0e8f6e"/><stop offset=".7" stop-color="#22b8a0"/><stop offset="1" stop-color="#93f7dc"/></linearGradient>
+<linearGradient id="mgB" gradientUnits="userSpaceOnUse" x1="20" y1="20" x2="80" y2="85"><stop offset="0" stop-color="#93f7dc"/><stop offset=".45" stop-color="#22b8a0"/><stop offset="1" stop-color="#0a7a5d"/></linearGradient>
+<radialGradient id="mgC" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#b6fbe6"/><stop offset="1" stop-color="#22b8a0"/></radialGradient>
+<linearGradient id="mgO" gradientUnits="userSpaceOnUse" x1="5" y1="60" x2="95" y2="40"><stop offset="0" stop-color="#0e8f6e"/><stop offset="1" stop-color="#93f7dc"/></linearGradient><symbol id="logo" viewBox="0 0 100 100"><path d="M22 80 V46 a14 14 0 0 1 28 0 V80" fill="none" stroke="url(#mgA)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 46 a14 14 0 0 1 28 0 V80" fill="none" stroke="url(#mgB)" stroke-width="15" stroke-linecap="round" opacity=".9"/><circle cx="80" cy="20" r="7.5" fill="url(#mgC)"/></symbol>
+<symbol id="ok" viewBox="0 0 18 18"><path d="M5 9.5l2.5 2.5L13 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<div class="navw"><nav>
+<a class="brand" href="#top"><svg width="48" height="48" style="margin:-8px -4px -8px -6px"><use href="#logo"/></svg>Meana AI</a>
+<ul><li><a href="#produit">Produit</a></li><li><a href="#vendeurs">Vendeurs</a></li><li><a href="#atelier">Atelier</a></li><li><a href="#methode">Méthode</a></li><li><a href="#tarifs">Tarifs</a></li><li><a href="#faq">FAQ</a></li></ul>
+<a class="btn k" href="#demo">Demander une démo</a>
+</nav></div>
+
+<header class="hero" id="top"><div class="w">
+<a class="pill" href="#reprise"><b>Nouveau</b><span>Votre outil de relance quitte l'Europe ? On reprend vos réglages →</span></a>
+<h1 style="max-width:none">Vente ou atelier,<br>plus aucun client<br><span class="grad">sans réponse.</span></h1>
+<p class="sub" style="max-width:34em">Meana répond en moins de 2 minutes aux appels, aux demandes de vos annonces et aux clients de l'atelier, relance ceux qui hésitent et cale essais et rendez-vous dans votre agenda. Pendant que vous êtes à l'atelier, en rendez-vous client ou chez vous.</p>
+<div class="ctas"><a class="btn k" href="#demo">Réserver une démo <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn l" href="#produit">Voir le produit</a></div>
+<ul class="trust">
+<li><svg width="18" height="18" style="color:var(--aink)"><use href="#ok"/></svg>Installé et réglé pour vous</li>
+<li><svg width="18" height="18" style="color:var(--aink)"><use href="#ok"/></svg>Sans engagement</li>
+<li><svg width="18" height="18" style="color:var(--aink)"><use href="#ok"/></svg>Données hébergées en Europe</li>
+</ul>
+
+<div class="shot">
+<div class="win">
+<div class="bar"><i></i><i></i><i></i><span>Exemple de tableau de bord</span></div>
+<div class="app">
+<aside class="side">
+<span class="brand"><svg width="24" height="24"><use href="#logo"/></svg>Meana AI</span>
+<a class="on" href="#produit"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="12" height="12" rx="3"/><path d="M5 6h6M5 9h4"/></svg>Demandes<em>12</em></a>
+<a href="#produit"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5 1.5v3M11 1.5v3"/></svg>Essais</a>
+<a href="#produit"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3.5c0 5 4.5 9.5 9.5 9.5l1-2.5-3-1.5-1.2 1.3A7 7 0 0 1 5.7 6.7L7 5.5 5.5 2.5z"/></svg>Appels</a>
+<a href="#produit"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 13V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H5z"/></svg>Messages</a>
+<a href="#produit"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 14V8M6 14V4M10 14V9M14 14V2"/></svg>Rapports</a>
+<a href="#produit"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="2.5"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></svg>Réglages</a>
+</aside>
+<div class="main">
+<div class="mh"><h3>Votre semaine</h3><div class="seg"><span>Jour</span><span class="on">7 jours</span><span>30 jours</span></div></div>
+<div class="kpis">
+<div class="kpi"><small>Demandes reçues</small><b>38</b><span>15 hors horaires</span></div>
+<div class="kpi"><small>Délai de réponse</small><b>1 min 40</b><span>médiane</span></div>
+<div class="kpi"><small>Essais réservés</small><b>11</b><span>dans l'agenda</span></div>
+<div class="kpi"><small>Relances</small><b>24</b><span>J+1 et J+3</span></div>
+</div>
+<div class="leads">
+<div class="row"><span>Acheteur</span><span>Véhicule</span><span>Canal</span><span>Statut</span></div>
+<div class="row"><span class="who"><span class="av" style="background:#0e8f6e">JM</span>Julien M.</span><span>Peugeot 3008 · 2021</span><span class="ch">Leboncoin</span><span><span class="st g">● Essai sam. 10 h</span></span></div>
+<div class="row"><span class="who"><span class="av" style="background:#5b6fd6">SB</span>Sarah B.</span><span>Renault Clio V · 2022</span><span class="ch">Appel</span><span><span class="st b">● Reprise à estimer</span></span></div>
+<div class="row"><span class="who"><span class="av" style="background:#d08a3a">KD</span>Karim D.</span><span>VW Golf 8 · 2020</span><span class="ch">La Centrale</span><span><span class="st y">● Relance J+1</span></span></div>
+<div class="row"><span class="who"><span class="av" style="background:#7b8a8f">ÉL</span>Émilie L.</span><span>Toyota Yaris · 2023</span><span class="ch">WhatsApp</span><span><span class="st g">● Essai lun. 18 h</span></span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="toast"><i><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#0e8f6e" stroke-width="1.8" stroke-linecap="round"><path d="M4 9.5L7.5 13 14 5.5"/></svg></i><div><b>Appel manqué rattrapé</b><span class="mut">Essai 3008 · sam. 10 h</span></div></div>
+<div class="phone"><div class="scr">
+<div class="sb"><span>9:41</span><span></span><i><svg width="15" height="10" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#0b0d0e"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="#0b0d0e"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="#0b0d0e"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#0b0d0e"/></svg><svg width="13" height="10" viewBox="0 0 15 11"><path d="M7.5 10.5l2.2-2.6a3.2 3.2 0 0 0-4.4 0z" fill="#0b0d0e"/><path d="M3.6 6.2a5.6 5.6 0 0 1 7.8 0M1.4 3.8a8.8 8.8 0 0 1 12.2 0" fill="none" stroke="#0b0d0e" stroke-width="1.6" stroke-linecap="round"/></svg><svg width="22" height="11" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="#0b0d0e" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#0b0d0e"/><path d="M23 4v4a2 2 0 0 0 0-4z" fill="#0b0d0e" opacity=".45"/></svg></i></div>
+<div class="ph"><span class="av"><svg width="30" height="30"><use href="#logo"/></svg></span><div><b>Meana AI</b><span><span class="live">●</span> agent IA en ligne</span></div></div>
+<div class="msgs">
+<div class="miss"><i><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M3 3.5c0 5 4.5 9.5 9.5 9.5l1-2.5-3-1.5-1.2 1.3A7 7 0 0 1 5.7 6.7L7 5.5 5.5 2.5z"/><path d="M10 2l4 4M14 2l-4 4"/></svg></i><span><b>Appel manqué · 21 h 47</b>Vendeur en rendez-vous client</span></div>
+<div class="m ia">Bonsoir, ici Meana, l'assistante du <b style="color:#0e8f6e;font-weight:600">Garage Exemple</b>. Vous avez essayé de nous joindre, je peux vous aider ?</div>
+<div class="m cl">Oui, pour le Peugeot 3008 de Leboncoin. Il est dispo ?</div>
+<div class="m ia">Toujours disponible ! Vous avez un véhicule à reprendre ? Je peux vous proposer un essai samedi 10 h ou 14 h.</div>
+<div class="m cl">Une Clio 4 de 2016. Samedi 10 h c'est parfait.</div>
+<div class="done"><i><svg width="14" height="14" style="color:#fff"><use href="#ok"/></svg></i><div><b>Essai réservé</b> · fiche envoyée au vendeur</div></div>
+</div>
+</div></div>
+</div>
+</div></header>
+
+<section id="probleme"><div class="w">
+<div class="head rv"><span class="lab">Le problème</span><h2>Sur une annonce VO, le premier qui répond prend le rendez-vous.</h2><p>Un acheteur écrit souvent à plusieurs vendeurs le même soir. Entre l'atelier, les clients sur place et les essais, personne n'a le temps de rappeler à 21 h ou le dimanche.</p></div>
+<div class="cmp">
+<div class="lane bad rv"><h3>Sans Meana</h3><span class="mut">Un mardi soir ordinaire</span>
+<ol class="tl">
+<li><time>21:47</time><i class="d"></i><span><strong>Demande Leboncoin</strong> pour le Peugeot 3008</span></li>
+<li><time>21:48</time><i class="d"></i><span>Le garage est fermé, le message attend</span></li>
+<li><time>08:40</time><i class="d"></i><span>Rappel le lendemain, entre deux clients</span></li>
+<li><time>08:41</time><i class="d"></i><span><strong>« J'ai pris rendez-vous ailleurs »</strong></span></li>
+</ol></div>
+<div class="lane good rv"><h3>Avec Meana</h3><span class="mut">Le même mardi soir</span>
+<ol class="tl">
+<li><time>21:47</time><i class="d"></i><span><strong>Demande Leboncoin</strong> pour le Peugeot 3008</span></li>
+<li><time>21:49</time><i class="d"></i><span>Réponse personnalisée, reprise notée</span></li>
+<li><time>21:52</time><i class="d"></i><span>Essai calé samedi 10 h dans votre agenda</span></li>
+<li><time>08:00</time><i class="d"></i><span><strong>Vous trouvez la fiche complète</strong> en arrivant</span></li>
+</ol></div>
+</div>
+</div></section>
+
+<section id="produit" style="background:var(--soft)"><div class="w">
+<div class="head rv"><span class="lab">Le produit</span><h2>Un assistant sur chaque canal où vos clients vous contactent.</h2><p>Une seule IA, réglée sur votre stock, vos prix, vos règles de reprise et le planning de votre atelier. Elle répond comme votre meilleur conseiller, à toute heure.</p></div>
+<div class="prods">
+<div class="prod rv"><div class="viz"><div class="call"><div class="top"><span class="av" style="background:#0b0d0e">06</span><div><b>Appel entrant</b><br><span class="mut">Assistant en ligne · 0:42</span></div></div><div class="wave"><i style="height:40%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:100%"></i><i style="height:65%"></i><i style="height:35%"></i><i style="height:75%"></i><i style="height:50%"></i><i style="height:90%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:30%"></i></div></div></div>
+<div class="tx"><span class="tag">Téléphone</span><h3>Appels décrochés, même quand vous êtes occupé</h3><p>Quand personne ne peut décrocher, l'assistant prend l'appel, répond sur le véhicule ou la réparation et propose un créneau d'essai ou d'atelier.</p></div></div>
+<div class="prod rv"><div class="viz"><div class="bub"><div class="a">Bonjour ! La Golf est disponible. Un financement vous intéresse ?</div><div class="c">Oui, sur 48 mois</div><div class="a">Je prépare une simulation pour votre essai de lundi.</div></div></div>
+<div class="tx"><span class="tag">SMS et WhatsApp</span><h3>Des relances qui ne s'oublient jamais</h3><p>Réponse en moins de 2 minutes, puis relances à J+1 et J+3 pour les « je réfléchis ». Le ton reste humain et à votre nom.</p></div></div>
+<div class="prod rv"><div class="viz"><span class="newb">3 nouvelles</span><div class="ad"><div class="im"><svg width="96" height="40" viewBox="0 0 96 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color:var(--mut)"><path d="M6 29h84M13 29l7-11c2-3 4-4 8-4h32c4 0 6 1 9 4l10 11"/><circle cx="26" cy="30" r="5" fill="var(--card)"/><circle cx="72" cy="30" r="5" fill="var(--card)"/></svg></div><div class="b"><div><b>Peugeot 3008</b><br><span class="mut">2021 · 48 000 km</span></div><b>18 900 €</b></div></div></div>
+<div class="tx"><span class="tag">Annonces et site</span><h3>Vos annonces, branchées</h3><p>Les messages de vos plateformes d'annonces et du formulaire de votre site arrivent au même endroit et sont traités tout de suite.</p></div></div>
+</div>
+</div></section>
+
+<section id="vendeurs"><div class="w sell">
+<div class="rv">
+<span class="lab">Pour les vendeurs</span>
+<h2>Restez avec votre client. <span class="grad">Meana</span> s'occupe des suivants.</h2>
+<p class="mut" style="font-size:18px">Quand vous présentez une voiture, faites un essai ou signez un bon de commande, le client en face passe en premier. Pendant ce temps, le téléphone sonne dans le vide et l'acheteur suivant part ailleurs. Meana prend le relais et vous rend des rendez-vous déjà calés.</p>
+<ul>
+<li><span class="chk"><svg width="16" height="16" style="color:var(--aink)"><use href="#ok"/></svg></span><span><b>Aucune demande perdue en rendez-vous</b><span class="mut">Appels et messages sont pris en charge pendant que vous vendez.</span></span></li>
+<li><span class="chk"><svg width="16" height="16" style="color:var(--aink)"><use href="#ok"/></svg></span><span><b>Une fiche claire à la sortie</b><span class="mut">Modèle, budget, reprise, financement et créneau, résumés en cinq lignes.</span></span></li>
+<li><span class="chk"><svg width="16" height="16" style="color:var(--aink)"><use href="#ok"/></svg></span><span><b>Plus d'essais dans votre semaine</b><span class="mut">Votre temps va aux clients prêts à acheter, pas au standard.</span></span></li>
+</ul>
+</div>
+<div class="stack rv">
+<div class="meet"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="7" r="3.5"/><path d="M4 19c1-4 4-6 7-6s6 2 7 6"/></svg><div><b>En rendez-vous client</b><small>Signature · 14 h 00 à 15 h 10</small></div></div>
+<div class="nt"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0e8f6e" stroke-width="1.6"><path d="M3 3.5c0 5 4.5 9.5 9.5 9.5l1-2.5-3-1.5-1.2 1.3A7 7 0 0 1 5.7 6.7L7 5.5 5.5 2.5z"/></svg></i><div><b>Appel pris · Clio V</b><span class="mut">Essai calé jeudi 17 h</span></div><time>14:12</time></div>
+<div class="nt"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0e8f6e" stroke-width="1.6"><path d="M2 13V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H5z"/></svg></i><div><b>Message La Centrale · Golf 8</b><span class="mut">Financement sur 48 mois demandé</span></div><time>14:31</time></div>
+<div class="nt"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0e8f6e" stroke-width="1.6"><path d="M13 5A6 6 0 1 0 14 8"/><path d="M10.5 2.5l3 2.3-2.2 3"/></svg></i><div><b>Relance J+3 · Yaris</b><span class="mut">Le client revient : essai lundi</span></div><time>14:55</time></div>
+<p class="small" style="margin:4px 0 0;text-align:center">Exemple de notifications pendant un rendez-vous</p>
+</div>
+</div></section>
+
+<section id="atelier" style="padding-top:0"><div class="w sell">
+<div class="rv">
+<span class="lab">Pour l'atelier</span>
+<h2>Vos mécaniciens réparent. <span class="grad">Meana</span> répond au téléphone.</h2>
+<p class="mut" style="font-size:18px">Prise de rendez-vous, devis, « ma voiture est prête ? » : le téléphone de l'atelier sonne toute la journée, souvent quand personne ne peut décrocher. Meana répond, note le besoin et remplit votre planning.</p>
+<ul>
+<li><span class="chk"><svg width="16" height="16" style="color:var(--aink)"><use href="#ok"/></svg></span><span><b>Rendez-vous d'entretien pris tout seuls</b><span class="mut">Vidange, pneus, freins, révision : le créneau est proposé selon votre planning.</span></span></li>
+<li><span class="chk"><svg width="16" height="16" style="color:var(--aink)"><use href="#ok"/></svg></span><span><b>Moins d'appels « elle est prête ? »</b><span class="mut">Le client est prévenu par SMS quand son véhicule est terminé.</span></span></li>
+<li><span class="chk"><svg width="16" height="16" style="color:var(--aink)"><use href="#ok"/></svg></span><span><b>Relance des entretiens et contrôles techniques</b><span class="mut">Vos anciens clients reviennent au bon moment, sans que vous y pensiez.</span></span></li>
+</ul>
+</div>
+<div class="stack rv">
+<div class="meet"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4.5a4 4 0 0 0 4.9 4.9l-8.6 8.6a2.1 2.1 0 0 1-3-3l8.6-8.6a4 4 0 0 0-1.9-1.9z"/></svg><div><b>Atelier en pleine charge</b><small>3 véhicules sur le pont · 10 h 00</small></div></div>
+<div class="nt"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0e8f6e" stroke-width="1.6"><path d="M3 3.5c0 5 4.5 9.5 9.5 9.5l1-2.5-3-1.5-1.2 1.3A7 7 0 0 1 5.7 6.7L7 5.5 5.5 2.5z"/></svg></i><div><b>Appel pris · Vidange 308</b><span class="mut">RDV calé mardi 8 h 30</span></div><time>10:04</time></div>
+<div class="nt"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0e8f6e" stroke-width="1.6"><path d="M2 13V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H5z"/></svg></i><div><b>SMS envoyé · Clio IV</b><span class="mut">« Votre véhicule est prêt, à partir de 17 h »</span></div><time>10:22</time></div>
+<div class="nt"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0e8f6e" stroke-width="1.6"><rect x="2.5" y="3.5" width="11" height="10" rx="2"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg></i><div><b>Relance révision · C3</b><span class="mut">Le client a choisi jeudi 14 h</span></div><time>10:41</time></div>
+<p class="small" style="margin:4px 0 0;text-align:center">Exemple de notifications pendant une matinée d'atelier</p>
+</div>
+</div></section>
+
+<section id="methode" style="background:var(--soft)"><div class="w">
+<div class="head center rv"><span class="lab">La méthode</span><h2>En ligne en une semaine. Sans rien installer.</h2><p>On s'occupe de tout, à distance. Vous gardez la main sur ce que l'assistant dit et propose.</p></div>
+<div class="steps">
+<div class="step rv"><div class="num">1</div><h3>Visio de cadrage</h3><p>Une heure pour noter vos règles : prix, marges de négociation, reprise, financement, horaires d'essai, planning atelier et ton à employer.</p><span class="when">Jour 1</span></div>
+<div class="step rv"><div class="num">2</div><h3>Branchement et réglages</h3><p>On connecte vos annonces, votre ligne et votre agenda, puis on teste l'assistant sur de vraies questions de clients.</p><span class="when">Jours 2 à 5</span></div>
+<div class="step rv"><div class="num">3</div><h3>Mise en ligne et suivi</h3><p>L'assistant répond pour vous. Chaque mois, on relit les conversations ensemble et on ajuste.</p><span class="when">Dès le jour 7</span></div>
+</div>
+</div></section>
+
+<section><div class="w">
+<div class="head rv"><span class="lab">Pourquoi Meana</span><h2>Pensé pour les garages indépendants, les concessions, les marchands VO et leurs équipes.</h2><p>Les grandes solutions sont lourdes et longues à mettre en place. Nous, on se concentre sur une chose : qu'aucun client ne reste sans réponse, à la vente comme à l'atelier.</p></div>
+<div class="why rv">
+<div><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round"><path d="M4 18h20M7 18l3-6c1-2 2-3 5-3h4c2 0 3 1 4 3l2 6"/><circle cx="9" cy="19" r="2.5"/><circle cx="20" cy="19" r="2.5"/></svg><h3>Vente et atelier</h3><p>Des scripts conçus pour la reprise, le financement et l'essai, comme pour les rendez-vous d'entretien et les rappels atelier.</p></div>
+<div><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4l7 7-10 10H7v-7z"/><path d="M14 7l7 7"/></svg><h3>Clé en main</h3><p>On installe, on règle et on ajuste chaque mois. Un interlocuteur, pas un logiciel à apprendre.</p></div>
+<div><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="6" width="18" height="17" rx="3"/><path d="M5 11h18M10 3v5M18 3v5M10 17l3 3 5-6"/></svg><h3>Sans engagement</h3><p>Résiliable chaque mois. Si l'assistant ne vous apporte ni essais ni rendez-vous, vous arrêtez.</p></div>
+<div><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="16" height="12" rx="3"/><path d="M10 12V9a4 4 0 0 1 8 0v3"/></svg><h3>Vos données restent à vous</h3><p>Contacts et conversations exportables à tout moment, hébergés en Europe.</p></div>
+<div><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round"><circle cx="14" cy="14" r="10"/><path d="M14 8v12M17.5 10.5c-1-1-2-1.5-3.5-1.5-2 0-3.5 1-3.5 2.5s1.5 2.2 3.5 2.5 3.5 1 3.5 2.5-1.5 2.5-3.5 2.5c-1.5 0-2.8-.6-3.7-1.5"/></svg><h3>Un prix adapté à votre taille</h3><p>Un tarif mensuel fixe, du garage indépendant à la concession.</p></div>
+<div><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round"><circle cx="14" cy="14" r="10"/><path d="M4 14h20M14 4c3 3 4 6 4 10s-1 7-4 10c-3-3-4-6-4-10s1-7 4-10z"/></svg><h3>Suivi à distance</h3><p>Réglages, rapports et support en visio et par message, où que vous soyez.</p></div>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+<div class="head center rv"><span class="lab">Connexions</span><h2>Branché sur les outils que vous utilisez déjà.</h2></div>
+<div class="ints rv">
+<span><i style="background:#f56b2a"></i>Leboncoin</span><span><i style="background:#1d4ed8"></i>La Centrale</span><span><i style="background:#f5c400"></i>AutoScout24</span><span><i style="background:#25d366"></i>WhatsApp</span><span><i style="background:#0e8f6e"></i>SMS</span><span><i style="background:#4285f4"></i>Google Agenda</span><span><i style="background:#0078d4"></i>Outlook</span><span><i style="background:#7b8a8f"></i>Votre site internet</span><span><i style="background:var(--ink)"></i>Votre ligne fixe</span><span><i style="background:#21a366"></i>Excel et Google Sheets</span>
+</div>
+<p class="small" style="text-align:center;margin-top:16px">Exemples d'outils compatibles. On vérifie les vôtres ensemble pendant la démo.</p>
+</div></section>
+
+<section id="reprise" style="padding-top:0"><div class="w">
+<div class="sw rv"><div><h2>Votre outil de relance quitte l'Europe ?</h2><p>On reprend vos scripts et vos réglages, et votre assistant tourne à nouveau sous 7 jours, sans trou dans vos relances.</p></div><a class="btn k" href="mailto:contact@meana.fr?subject=Reprise%20de%20mon%20outil%20de%20relance">Organiser la reprise</a></div>
+</div></section>
+
+<section id="tarifs" style="background:var(--soft)"><div class="w">
+<div class="head center rv"><span class="lab">Tarifs</span><h2>Simple, mensuel, sans engagement.</h2><p>Mise en service incluse. Essai de 14 jours avant de vous engager.</p></div>
+<div class="prices">
+<div class="price rv"><div class="top"><h3>Essentiel</h3></div><b>249 €</b><span class="mut">par mois · jusqu'à 25 véhicules</span><ul><li>Réponse aux messages 7 j/7</li><li>Relances J+1 et J+3</li><li>Essais et RDV atelier dans l'agenda</li><li>Rapport mensuel</li></ul><a class="btn l" href="mailto:contact@meana.fr?subject=Demande%20de%20d%C3%A9mo%20Meana">Commencer</a></div>
+<div class="price hi rv"><div class="top"><h3>Garage</h3><span class="pop">Le plus choisi</span></div><b>349 €</b><span class="mut">par mois · jusqu'à 60 véhicules</span><ul><li>Tout Essentiel</li><li>Appels entrants et rappels vocaux</li><li>Pré-estimation de la reprise</li><li>Rappels atelier : véhicule prêt, révisions</li><li>Point de réglage mensuel en visio</li></ul><a class="btn" href="mailto:contact@meana.fr?subject=Demande%20de%20d%C3%A9mo%20Meana">Commencer</a></div>
+<div class="price rv"><div class="top"><h3>Multi-sites</h3></div><b>Sur devis</b><span class="mut">plusieurs sites ou équipe de vendeurs</span><ul><li>Tout Garage</li><li>Un assistant par site</li><li>Suivi par vendeur</li><li>Interlocuteur dédié</li></ul><a class="btn l" href="mailto:contact@meana.fr?subject=Devis%20multi-sites%20Meana">Nous contacter</a></div>
+</div>
+<p class="small" style="text-align:center;margin-top:20px">Prix mensuels, sans engagement, résiliables chaque mois. TVA non applicable, art. 293 B du CGI.</p>
+</div></section>
+
+<section id="faq"><div class="w faq">
+<div class="rv"><span class="lab">FAQ</span><h2>Questions fréquentes</h2><p class="mut">Une autre question ? Posez-la pendant la démo, elle dure 15 minutes.</p></div>
+<div class="rv">
+<details open><summary>Mes clients savent-ils qu'ils parlent à une IA ?</summary><p>Oui. Meana se présente comme l'assistante IA du garage. Vos clients veulent surtout une réponse rapide et précise, et un vrai interlocuteur pour l'essai ou l'atelier.</p></details>
+<details><summary>Combien de temps pour démarrer ?</summary><p>Une visio d'une heure pour vos règles, puis l'assistant est en ligne dans la semaine. Tout se fait à distance.</p></details>
+<details><summary>Et si l'IA ne connaît pas la réponse ?</summary><p>Elle prend les coordonnées, promet un rappel et vous transmet la question. Elle n'invente jamais un prix, une option ou une remise.</p></details>
+<details><summary>Ça marche avec une équipe de vendeurs et un atelier ?</summary><p>Oui. Chaque demande va au bon interlocuteur, vendeur ou atelier, avec son agenda et ses notifications.</p></details>
+<details><summary>Que se passe-t-il si j'arrête ?</summary><p>Vous arrêtez à la fin du mois en cours et récupérez tous vos contacts et conversations dans un fichier.</p></details>
+</div>
+</div></section>
+
+<section id="demo" style="padding-top:0;padding-bottom:0"><div class="w">
+<div class="cta rv"><h2>Testez <span class="grad">Meana</span> pendant 14 jours sur vos vrais clients.</h2><p>On branche l'assistant sur une partie de votre stock ou sur la ligne de l'atelier. Vous comptez les essais et rendez-vous obtenus, puis vous décidez.</p><div class="ctas"><a class="btn k" href="mailto:contact@meana.fr?subject=Demande%20de%20d%C3%A9mo%20Meana">Réserver une démo</a><a class="btn l" href="tel:+33778245465">07 78 24 54 65</a></div><p class="small" style="margin-top:14px">Ou écrivez-nous à <a href="mailto:contact@meana.fr?subject=Demande%20de%20d%C3%A9mo%20Meana" style="color:inherit;font-weight:600">contact@meana.fr</a></p></div>
+</div></section>
+
+<footer><div class="w">
+<div class="fg">
+<div><a class="brand" href="#top"><svg width="30" height="30"><use href="#logo"/></svg>Meana AI</a><p class="mut" style="margin-top:14px;max-width:30ch;font-size:15px">L'assistant IA qui répond et relance vos clients, à la vente comme à l'atelier, pour les garages, concessions et marchands VO.</p></div>
+<div><h4>Produit</h4><ul><li><a href="#produit">Appels</a></li><li><a href="#produit">SMS et WhatsApp</a></li><li><a href="#produit">Annonces et site</a></li><li><a href="#atelier">Atelier</a></li><li><a href="#tarifs">Tarifs</a></li></ul></div>
+<div><h4>Ressources</h4><ul><li><a href="#methode">Méthode</a></li><li><a href="#reprise">Changer d'outil</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="mailto:contact@meana.fr?subject=Demande%20de%20d%C3%A9mo%20Meana">Demander une démo</a></li><li><a href="mailto:contact@meana.fr">contact@meana.fr</a></li><li><a href="tel:+33778245465">07 78 24 54 65</a></li></ul></div>
+</div>
+<div class="legal"><span>© 2026 Meana AI · Xavier Breull EI</span><span><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></span></div>
+</div></footer>
+
+
+<script>{
+const els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.12});els.forEach(el=>io.observe(el))}else els.forEach(el=>el.classList.add('in'));
+}</script>
+</body></html>
