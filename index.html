@@ -142,6 +142,13 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .nt i{width:34px;height:34px;border-radius:10px;background:var(--asoft);display:grid;place-items:center;flex:none}
 .nt b{display:block;font-size:14px}.nt time{margin-left:auto;font-size:12px;color:var(--mut);align-self:flex-start}
 @media(max-width:900px){.sell{grid-template-columns:minmax(0,1fr)}}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.duo-c{border:1px solid var(--line);border-radius:28px;background:var(--card);padding:32px}
+.duo-c h3{font-size:24px;margin:12px 0 6px}.duo-c>p{margin:0}
+.duo-c ul{list-style:none;padding:0;margin:20px 0 22px;display:grid;gap:14px}
+.duo-c li{display:flex;gap:14px;align-items:flex-start}.duo-c li b{display:block}
+.duo-c .stack{padding:20px;border-radius:22px}
+@media(max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}.duo-c{padding:24px}}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .step{padding:28px;border-radius:24px;border:1px solid var(--line);background:var(--card)}
 .num{width:40px;height:40px;border-radius:12px;background:var(--btn);color:var(--btnt);display:grid;place-items:center;font-family:"Inter Tight";font-weight:700;margin-bottom:20px}
@@ -186,6 +193,7 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:24px;line-height:1;color:var(--mut);transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{color:var(--mut);margin:0 0 22px;max-width:60ch}
+@media(max-width:900px){summary{padding:16px 0;font-size:16px}}
 @media(max-width:900px){.faq{grid-template-columns:minmax(0,1fr);gap:16px}}
 .cta{border-radius:32px;padding:72px 32px;text-align:center;background:#0b0d0e;color:#fff;position:relative;overflow:hidden;border:1px solid #24292b}
 .cta::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 70% at 50% 0%,rgba(34,184,160,.35),transparent 70%)}
@@ -285,7 +293,7 @@ to{transform:perspective(1500px) translateY(0) rotateX(0) rotateZ(0) rotateY(0) 
 
 <div class="navw"><nav>
 <a class="brand" href="#top"><svg width="48" height="48" style="margin:-8px -4px -8px -6px"><use href="#logo"/></svg>Méana AI</a>
-<ul><li><a href="#produit">Produit</a></li><li><a href="#vendeurs">Vendeurs</a></li><li><a href="#atelier">Atelier</a></li><li><a href="#methode">Méthode</a></li><li><a href="#tarifs">Tarifs</a></li><li><a href="#faq">FAQ</a></li></ul>
+<ul><li><a href="#produit">Produit</a></li><li><a href="#vendeurs">Vente &amp; atelier</a></li><li><a href="#methode">Méthode</a></li><li><a href="#tarifs">Tarifs</a></li><li><a href="#faq">FAQ</a></li></ul>
 <a class="btn k" href="https://cal.com/meana.ai/demo" target="_blank" rel="noopener">Demander une démo</a>
 </nav></div>
 
@@ -297,7 +305,7 @@ to{transform:perspective(1500px) translateY(0) rotateX(0) rotateZ(0) rotateY(0) 
 <ul class="trust">
 <li><svg width="18" height="18" style="color:var(--aink)"><use href="#ok"/></svg>Installé et réglé pour vous</li>
 <li><svg width="18" height="18" style="color:var(--aink)"><use href="#ok"/></svg>Sans engagement</li>
-<li><svg width="18" height="18" style="color:var(--aink)"><use href="#ok"/></svg>Données hébergées en Europe</li>
+<li><svg width="18" height="18" style="color:var(--aink)"><use href="#ok"/></svg>Vos données restent à vous</li>
 </ul>
 
 <div class="shot">
@@ -387,45 +395,44 @@ to{transform:perspective(1500px) translateY(0) rotateX(0) rotateZ(0) rotateY(0) 
 </div>
 </div></section>
 
-<section id="vendeurs"><div class="w sell">
-<div class="rv">
+<section id="vendeurs"><div class="w"><span id="atelier"></span>
+<div class="head center rv"><span class="lab">Vente &amp; atelier</span><h2>Vos vendeurs vendent. Vos mécaniciens réparent. <span class="grad">Méana</span> répond au reste.</h2><p>Pendant un essai, une signature ou une matinée d'atelier chargée, le téléphone sonne dans le vide. Méana prend le relais et vous rend des rendez-vous déjà calés.</p></div>
+<div class="duo">
+<div class="duo-c rv">
 <span class="lab">Pour les vendeurs</span>
-<h2>Restez avec votre client. <span class="grad">Méana</span> s'occupe des suivants.</h2>
-<p class="mut" style="font-size:18px">Quand vous présentez une voiture, faites un essai ou signez un bon de commande, le client en face passe en premier. Pendant ce temps, le téléphone sonne dans le vide et l'acheteur suivant part ailleurs. Méana prend le relais et vous rend des rendez-vous déjà calés.</p>
+<h3>Restez avec votre client.</h3>
+<p class="mut">Le client en face passe en premier. Méana s'occupe des suivants.</p>
 <ul>
 <li><span class="chk"><svg width="16" height="16" style="color:var(--aink)"><use href="#ok"/></svg></span><span><b>Aucune demande perdue en rendez-vous</b><span class="mut">Appels et messages sont pris en charge pendant que vous vendez.</span></span></li>
 <li><span class="chk"><svg width="16" height="16" style="color:var(--aink)"><use href="#ok"/></svg></span><span><b>Une fiche claire à la sortie</b><span class="mut">Modèle, budget, reprise, financement et créneau, résumés en cinq lignes.</span></span></li>
 <li><span class="chk"><svg width="16" height="16" style="color:var(--aink)"><use href="#ok"/></svg></span><span><b>Plus d'essais dans votre semaine</b><span class="mut">Votre temps va aux clients prêts à acheter, pas au standard.</span></span></li>
 </ul>
-</div>
-<div class="stack rv">
+<div class="stack">
 <div class="meet"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="7" r="3.5"/><path d="M4 19c1-4 4-6 7-6s6 2 7 6"/></svg><div><b>En rendez-vous client</b><small>Signature · 14 h 00 à 15 h 10</small></div></div>
 <div class="nt"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0e8f6e" stroke-width="1.6"><path d="M3 3.5c0 5 4.5 9.5 9.5 9.5l1-2.5-3-1.5-1.2 1.3A7 7 0 0 1 5.7 6.7L7 5.5 5.5 2.5z"/></svg></i><div><b>Appel pris · Clio V</b><span class="mut">Essai calé jeudi 17 h</span></div><time>14:12</time></div>
 <div class="nt"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0e8f6e" stroke-width="1.6"><path d="M2 13V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H5z"/></svg></i><div><b>Message La Centrale · Golf 8</b><span class="mut">Financement sur 48 mois demandé</span></div><time>14:31</time></div>
-<div class="nt"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0e8f6e" stroke-width="1.6"><path d="M13 5A6 6 0 1 0 14 8"/><path d="M10.5 2.5l3 2.3-2.2 3"/></svg></i><div><b>Relance J+3 · Yaris</b><span class="mut">Le client revient : essai lundi</span></div><time>14:55</time></div>
-<p class="small" style="margin:4px 0 0;text-align:center">Exemple de notifications pendant un rendez-vous</p>
+<p class="small" style="margin:4px 0 0;text-align:center">Exemple pendant un rendez-vous client</p>
 </div>
-</div></section>
-
-<section id="atelier" style="padding-top:0"><div class="w sell">
-<div class="rv">
+</div>
+<div class="duo-c rv">
 <span class="lab">Pour l'atelier</span>
-<h2>Vos mécaniciens réparent. <span class="grad">Méana</span> répond au téléphone.</h2>
-<p class="mut" style="font-size:18px">Prise de rendez-vous, devis, « ma voiture est prête ? » : le téléphone de l'atelier sonne toute la journée, souvent quand personne ne peut décrocher. Méana répond, note le besoin et remplit votre planning.</p>
+<h3>Fini le téléphone sous le capot.</h3>
+<p class="mut">Prise de rendez-vous, devis, « elle est prête ? » : Méana répond et remplit votre planning.</p>
 <ul>
 <li><span class="chk"><svg width="16" height="16" style="color:var(--aink)"><use href="#ok"/></svg></span><span><b>Rendez-vous d'entretien pris tout seuls</b><span class="mut">Vidange, pneus, freins, révision : le créneau est proposé selon votre planning.</span></span></li>
 <li><span class="chk"><svg width="16" height="16" style="color:var(--aink)"><use href="#ok"/></svg></span><span><b>Moins d'appels « elle est prête ? »</b><span class="mut">Le client est prévenu par SMS quand son véhicule est terminé.</span></span></li>
 <li><span class="chk"><svg width="16" height="16" style="color:var(--aink)"><use href="#ok"/></svg></span><span><b>Relance des entretiens et contrôles techniques</b><span class="mut">Vos anciens clients reviennent au bon moment, sans que vous y pensiez.</span></span></li>
 </ul>
-</div>
-<div class="stack rv">
+<div class="stack">
 <div class="meet"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4.5a4 4 0 0 0 4.9 4.9l-8.6 8.6a2.1 2.1 0 0 1-3-3l8.6-8.6a4 4 0 0 0-1.9-1.9z"/></svg><div><b>Atelier en pleine charge</b><small>3 véhicules sur le pont · 10 h 00</small></div></div>
 <div class="nt"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0e8f6e" stroke-width="1.6"><path d="M3 3.5c0 5 4.5 9.5 9.5 9.5l1-2.5-3-1.5-1.2 1.3A7 7 0 0 1 5.7 6.7L7 5.5 5.5 2.5z"/></svg></i><div><b>Appel pris · Vidange 308</b><span class="mut">RDV calé mardi 8 h 30</span></div><time>10:04</time></div>
 <div class="nt"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0e8f6e" stroke-width="1.6"><path d="M2 13V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H5z"/></svg></i><div><b>SMS envoyé · Clio IV</b><span class="mut">« Votre véhicule est prêt, à partir de 17 h »</span></div><time>10:22</time></div>
-<div class="nt"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0e8f6e" stroke-width="1.6"><rect x="2.5" y="3.5" width="11" height="10" rx="2"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg></i><div><b>Relance révision · C3</b><span class="mut">Le client a choisi jeudi 14 h</span></div><time>10:41</time></div>
-<p class="small" style="margin:4px 0 0;text-align:center">Exemple de notifications pendant une matinée d'atelier</p>
+<p class="small" style="margin:4px 0 0;text-align:center">Exemple pendant une matinée d'atelier</p>
+</div>
+</div>
 </div>
 </div></section>
+
 
 <section id="methode" style="background:var(--soft)"><div class="w">
 <div class="head center rv"><span class="lab">La méthode</span><h2>En ligne en une semaine. Sans rien installer.</h2><p>On s'occupe de tout, à distance. Vous gardez la main sur ce que l'assistant dit et propose.</p></div>
@@ -434,27 +441,10 @@ to{transform:perspective(1500px) translateY(0) rotateX(0) rotateZ(0) rotateY(0) 
 <div class="step rv"><div class="num">2</div><h3>Branchement et réglages</h3><p>On connecte vos annonces, votre ligne et votre agenda, puis on teste l'assistant sur de vraies questions de clients.</p><span class="when">Jours 2 à 5</span></div>
 <div class="step rv"><div class="num">3</div><h3>Mise en ligne et suivi</h3><p>L'assistant répond pour vous. Chaque mois, on relit les conversations ensemble et on ajuste.</p><span class="when">Dès le jour 7</span></div>
 </div>
+<p class="small rv" style="text-align:center;margin-top:22px"><b style="color:var(--ink)">Compatible avec vos outils :</b> Leboncoin, La Centrale, AutoScout24, WhatsApp, SMS, Google Agenda, Outlook, votre site, votre ligne fixe, Excel et Google Sheets. On vérifie les vôtres pendant la démo.</p>
 </div></section>
 
-<section><div class="w">
-<div class="head rv"><span class="lab">Pourquoi Méana</span><h2>Pensé pour les garages indépendants, les concessions, les marchands VO et leurs équipes.</h2><p>Les grandes solutions sont lourdes et longues à mettre en place. Nous, on se concentre sur une chose : qu'aucun client ne reste sans réponse, à la vente comme à l'atelier.</p></div>
-<div class="why rv">
-<div><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round"><path d="M4 18h20M7 18l3-6c1-2 2-3 5-3h4c2 0 3 1 4 3l2 6"/><circle cx="9" cy="19" r="2.5"/><circle cx="20" cy="19" r="2.5"/></svg><h3>Vente et atelier</h3><p>Des scripts conçus pour la reprise, le financement et l'essai, comme pour les rendez-vous d'entretien et les rappels atelier.</p></div>
-<div><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4l7 7-10 10H7v-7z"/><path d="M14 7l7 7"/></svg><h3>Clé en main</h3><p>On installe, on règle et on ajuste chaque mois. Un interlocuteur, pas un logiciel à apprendre.</p></div>
-<div><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="6" width="18" height="17" rx="3"/><path d="M5 11h18M10 3v5M18 3v5M10 17l3 3 5-6"/></svg><h3>Sans engagement</h3><p>Résiliable chaque mois. Si l'assistant ne vous apporte ni essais ni rendez-vous, vous arrêtez.</p></div>
-<div><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="16" height="12" rx="3"/><path d="M10 12V9a4 4 0 0 1 8 0v3"/></svg><h3>Vos données restent à vous</h3><p>Contacts et conversations exportables à tout moment, hébergés en Europe.</p></div>
-<div><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round"><circle cx="14" cy="14" r="10"/><path d="M14 8v12M17.5 10.5c-1-1-2-1.5-3.5-1.5-2 0-3.5 1-3.5 2.5s1.5 2.2 3.5 2.5 3.5 1 3.5 2.5-1.5 2.5-3.5 2.5c-1.5 0-2.8-.6-3.7-1.5"/></svg><h3>Un prix adapté à votre taille</h3><p>Un tarif mensuel fixe, du garage indépendant à la concession.</p></div>
-<div><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round"><circle cx="14" cy="14" r="10"/><path d="M4 14h20M14 4c3 3 4 6 4 10s-1 7-4 10c-3-3-4-6-4-10s1-7 4-10z"/></svg><h3>Suivi à distance</h3><p>Réglages, rapports et support en visio et par message, où que vous soyez.</p></div>
-</div>
-</div></section>
 
-<section style="padding-top:0"><div class="w">
-<div class="head center rv"><span class="lab">Connexions</span><h2>Branché sur les outils que vous utilisez déjà.</h2></div>
-<div class="ints rv">
-<span><i style="background:#f56b2a"></i>Leboncoin</span><span><i style="background:#1d4ed8"></i>La Centrale</span><span><i style="background:#f5c400"></i>AutoScout24</span><span><i style="background:#25d366"></i>WhatsApp</span><span><i style="background:#0e8f6e"></i>SMS</span><span><i style="background:#4285f4"></i>Google Agenda</span><span><i style="background:#0078d4"></i>Outlook</span><span><i style="background:#7b8a8f"></i>Votre site internet</span><span><i style="background:var(--ink)"></i>Votre ligne fixe</span><span><i style="background:#21a366"></i>Excel et Google Sheets</span>
-</div>
-<p class="small" style="text-align:center;margin-top:16px">Exemples d'outils compatibles. On vérifie les vôtres ensemble pendant la démo.</p>
-</div></section>
 
 <section id="reprise" style="padding-top:0"><div class="w">
 <div class="sw rv"><div><h2>Votre outil de relance quitte l'Europe ?</h2><p>On reprend vos scripts et vos réglages, et votre assistant tourne à nouveau sous 7 jours, sans trou dans vos relances.</p></div><a class="btn k" href="mailto:contact@meana.fr?subject=Reprise%20de%20mon%20outil%20de%20relance">Organiser la reprise</a></div>
@@ -473,7 +463,7 @@ to{transform:perspective(1500px) translateY(0) rotateX(0) rotateZ(0) rotateY(0) 
 <section id="faq"><div class="w faq">
 <div class="rv"><span class="lab">FAQ</span><h2>Questions fréquentes</h2><p class="mut">Une autre question ? Posez-la pendant la démo, elle dure 20 minutes.</p></div>
 <div class="rv">
-<details open><summary>Mes clients savent-ils qu'ils parlent à une IA ?</summary><p>Oui. Méana se présente comme l'assistante IA du garage. Vos clients veulent surtout une réponse rapide et précise, et un vrai interlocuteur pour l'essai ou l'atelier.</p></details>
+<details><summary>Mes clients savent-ils qu'ils parlent à une IA ?</summary><p>Oui. Méana se présente comme l'assistante IA du garage. Vos clients veulent surtout une réponse rapide et précise, et un vrai interlocuteur pour l'essai ou l'atelier.</p></details>
 <details><summary>Combien de temps pour démarrer ?</summary><p>Une visio d'une heure pour vos règles, puis l'assistant est en ligne dans la semaine. Tout se fait à distance.</p></details>
 <details><summary>Et si l'IA ne connaît pas la réponse ?</summary><p>Elle prend les coordonnées, promet un rappel et vous transmet la question. Elle n'invente jamais un prix, une option ou une remise.</p></details>
 <details><summary>Ça marche avec une équipe de vendeurs et un atelier ?</summary><p>Oui. Chaque demande va au bon interlocuteur, vendeur ou atelier, avec son agenda et ses notifications.</p></details>
