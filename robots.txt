@@ -1,2 +1,4 @@
 User-agent: *
 Disallow: /publications/
+
+Sitemap: https://meana.fr/sitemap.xml
