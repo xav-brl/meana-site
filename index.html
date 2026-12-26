@@ -5,6 +5,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="Méana AI · Plus aucun client sans réponse"><meta property="og:description" content="L'assistante IA des garages, concessions et marchands VO : vente et atelier."><meta property="og:image" content="https://meana.fr/og-image.jpg"><meta property="og:url" content="https://meana.fr/"><meta property="og:type" content="website">
 <link rel="stylesheet" href="fonts/fonts.css">
+<script>if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("an")</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d0e);--soft:light-dark(#f6f7f7,#131617);--ink:light-dark(#0b0d0e,#f2f4f4);--mut:light-dark(#5b6266,#a3abaf);--line:light-dark(#e7e9ea,#24292b);--card:light-dark(#fff,#15191a);--btn:light-dark(#0b0d0e,#f2f4f4);--btnt:light-dark(#fff,#0b0d0e);--a1:#0e8f6e;--a2:#22b8a0;--aink:light-dark(#0b7a5e,#3fd1b4);--asoft:light-dark(#e8f6f1,#0f2a23)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -80,7 +81,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .scr{position:relative;background:#f4f6f6;color:#0b0d0e;border-radius:51px;overflow:hidden;border:7px solid #050607}.scr::before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:86px;height:25px;border-radius:20px;background:#050607;z-index:2}.sb{display:grid;grid-template-columns:1fr 96px 1fr;align-items:center;height:40px;padding:3px 20px 0 24px;background:#fff;font:600 13px/1 Inter,system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap}.scr::after{content:"";position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:104px;height:4px;border-radius:3px;background:#0b0d0e;opacity:.85}.sb i{display:flex;gap:4px;align-items:center;justify-content:flex-end;font-style:normal;min-width:0}.sb i svg{flex:none}
 .ph{background:#fff;padding:4px 14px 9px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #e7e9ea;font-size:13px;line-height:1.2}.ph .av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;background:#e8f6f1;box-shadow:inset 0 0 0 1px #cdebe1}
 .ph b{display:block;font-size:13.5px;line-height:1.15;margin-bottom:1px}.ph span{font-size:11.5px;color:#0b7a5e}
-.msgs{padding:12px;display:flex;flex-direction:column;gap:7px;font-size:12.5px;line-height:1.4;min-height:300px}
+.msgs{padding:12px 12px 24px;display:flex;flex-direction:column;gap:7px;font-size:12.5px;line-height:1.4;min-height:300px}
 .miss{display:flex;gap:9px;align-items:center;background:#fff;border:1px solid #f3d0c8;border-radius:12px;padding:8px 10px;font-size:11.5px;color:#5b6266;line-height:1.3}.miss i{width:26px;height:26px;border-radius:50%;background:#d4553f;display:grid;place-items:center;flex:none}.miss b{display:block;color:#0b0d0e;font-size:12.5px}
 .ev{align-self:center;font-size:11px;color:#5b6266;background:#e8ebec;padding:3px 10px;border-radius:999px;text-align:center}
 .m{max-width:86%;padding:8px 11px;border-radius:14px}
@@ -208,10 +209,45 @@ footer{padding:72px 0 40px;border-top:1px solid var(--line);margin-top:96px}
 .kg>div{border-radius:20px;min-height:150px;display:grid;place-items:center;border:1px solid var(--line)}
 .sws{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px;font-size:14px}
 .sws span{display:flex;align-items:center;gap:8px}.sws i{width:26px;height:26px;border-radius:8px;border:1px solid var(--line)}
+/* Animation du téléphone : appel entrant, appel manqué, conversation */
+.call,.ty,.replay{display:none}
+.an .call{display:flex;flex-direction:column;align-items:center;position:absolute;inset:-1px;z-index:1;padding:88px 20px 44px;text-align:center;color:#fff;background:radial-gradient(90% 55% at 50% 22%,#14705a,transparent 75%),#071512;transition:transform .7s cubic-bezier(.7,0,.2,1),visibility 0s .7s}
+.call .sb{position:absolute;inset:0 0 auto;background:none;color:#fff}
+.ring{position:relative;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:#1c8a6f;margin-bottom:22px}
+.ring::before,.ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #5fe0c3;opacity:0}
+.call b{font:700 21px/1.2 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}
+.call small{font-size:13px;line-height:1.4;color:#b9d6cd;margin-top:5px}
+.call .etat{margin-top:16px;font-size:13.5px;font-weight:600;color:#7fe9cf;transition:color .3s}
+.keys{display:flex;justify-content:space-between;width:100%;max-width:196px;margin-top:auto;transition:opacity .35s}
+.keys span{display:grid;gap:7px;justify-items:center;font-size:11.5px;color:#d5e6e0}
+.keys i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#d4553f}.keys span+span i{background:#1fae7a}
+.relay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#f4f6f6;color:#0b0d0e;font:600 16px/1.3 "Inter Tight",Inter,sans-serif;opacity:0;transition:opacity .4s}
+.relay svg{transform:scale(.8);transition:transform .7s cubic-bezier(.2,.9,.3,1.2)}
+.an .scr::after{z-index:2;transition:background .3s}.an .scr.s-ring::after,.an .scr.s-miss::after{background:#fff}
+.s-ring .ring::before{animation:rg 1.5s ease-out infinite}.s-ring .ring::after{animation:rg 1.5s .5s ease-out infinite}
+.s-ring .keys span+span i{animation:hop 1.5s ease-in-out infinite}
+.phone.vib{animation:vib 1.5s linear infinite}
+.an .scr.s-ring,.an .scr.s-miss{background:#071512}
+.s-miss .etat{color:#ff9d8b}.s-miss .keys{opacity:.25}
+.s-relay .relay{opacity:1}.s-relay .relay svg{transform:none}
+.an .s-chat .call{transform:translateY(-101%);visibility:hidden}.an .s-chat .relay{opacity:1}
+.an .msgs{position:relative}
+.an .msgs>div:not(.ty){opacity:0;transform:translateY(10px) scale(.97)}
+.an .msgs>.m.ia{transform-origin:0 100%}.an .msgs>.m.cl{transform-origin:100% 100%}
+.an .msgs>div.in{opacity:1;transform:none;transition:opacity .35s ease-out,transform .45s cubic-bezier(.2,.9,.3,1.15)}
+.an .ty.on{display:flex;gap:4px;position:absolute;left:12px;padding:12px 13px;background:#fff;border:1px solid #e3e6e7;border-radius:14px 14px 14px 4px;animation:pop .25s both}
+.ty i{width:6px;height:6px;border-radius:50%;background:#7d8a8f;animation:dot 1s ease-in-out infinite}.ty i:nth-child(2){animation-delay:.15s}.ty i:nth-child(3){animation-delay:.3s}
+.an .toast{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.3,1.15)}.an .toast.in{opacity:1;transform:none}
+.hit{animation:hit 1.8s ease-out}
+.an .replay{display:inline-flex;align-items:center;gap:7px;position:absolute;left:50%;top:100%;margin-top:10px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:600 13.5px/1 Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer;transform:translateX(-50%);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.an .replay.in{opacity:1;visibility:visible}.replay:hover{background:var(--soft)}.replay:focus-visible{outline:3px solid var(--a2);outline-offset:3px}
+@keyframes rg{0%{opacity:.8;transform:none}80%,to{opacity:0;transform:scale(1.75)}}
+@keyframes hop{0%,50%,to{transform:none}25%{transform:translateY(-5px)}}
+@keyframes vib{0%,46%,to{transform:none}4%,12%,20%,28%,36%{transform:translateX(-2px) rotate(-.7deg)}8%,16%,24%,32%,40%{transform:translateX(2px) rotate(.7deg)}}
+@keyframes dot{0%,60%,to{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+@keyframes hit{0%,40%{background:var(--asoft)}}
 @media(prefers-reduced-motion:no-preference){
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
-.msgs .m,.msgs .done{animation:pop .45s both}.msgs>:nth-child(2){animation-delay:.6s}.msgs>:nth-child(3){animation-delay:1.4s}.msgs>:nth-child(4){animation-delay:2.2s}.msgs>:nth-child(5){animation-delay:3s}.msgs>:nth-child(6){animation-delay:3.8s}.msgs .miss{animation:pop .45s both}
-@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}}
 .wave i{animation:wv 1.2s ease-in-out infinite alternate}.wave i:nth-child(odd){animation-delay:.3s}.wave i:nth-child(3n){animation-delay:.6s}
 @keyframes wv{to{transform:scaleY(.45)}}
 .live{animation:bl 1.6s infinite}@keyframes bl{50%{opacity:.35}}
@@ -267,12 +303,12 @@ footer{padding:72px 0 40px;border-top:1px solid var(--line);margin-top:96px}
 <div class="kpis">
 <div class="kpi"><small>Demandes reçues</small><b>38</b><span>15 hors horaires</span></div>
 <div class="kpi"><small>Délai de réponse</small><b>1 min 40</b><span>médiane</span></div>
-<div class="kpi"><small>Essais réservés</small><b>11</b><span>dans l'agenda</span></div>
+<div class="kpi" id="kEssais"><small>Essais réservés</small><b>11</b><span>dans l'agenda</span></div>
 <div class="kpi"><small>Relances</small><b>24</b><span>J+1 et J+3</span></div>
 </div>
 <div class="leads">
 <div class="row"><span>Acheteur</span><span>Véhicule</span><span>Canal</span><span>Statut</span></div>
-<div class="row"><span class="who"><span class="av" style="background:#0e8f6e">JM</span>Julien M.</span><span>Peugeot 3008 · 2021</span><span class="ch">Leboncoin</span><span><span class="st g">● Essai sam. 10 h</span></span></div>
+<div class="row" id="rJulien"><span class="who"><span class="av" style="background:#0e8f6e">JM</span>Julien M.</span><span>Peugeot 3008 · 2021</span><span class="ch">Leboncoin</span><span><span class="st g">● Essai sam. 10 h</span></span></div>
 <div class="row"><span class="who"><span class="av" style="background:#5b6fd6">SB</span>Sarah B.</span><span>Renault Clio V · 2022</span><span class="ch">Appel</span><span><span class="st b">● Reprise à estimer</span></span></div>
 <div class="row"><span class="who"><span class="av" style="background:#d08a3a">KD</span>Karim D.</span><span>VW Golf 8 · 2020</span><span class="ch">La Centrale</span><span><span class="st y">● Relance J+1</span></span></div>
 <div class="row"><span class="who"><span class="av" style="background:#7b8a8f">ÉL</span>Émilie L.</span><span>Toyota Yaris · 2023</span><span class="ch">WhatsApp</span><span><span class="st g">● Essai lun. 18 h</span></span></div>
@@ -282,17 +318,25 @@ footer{padding:72px 0 40px;border-top:1px solid var(--line);margin-top:96px}
 </div>
 <div class="toast"><i><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#0e8f6e" stroke-width="1.8" stroke-linecap="round"><path d="M4 9.5L7.5 13 14 5.5"/></svg></i><div><b>Appel manqué rattrapé</b><span class="mut">Essai 3008 · sam. 10 h</span></div></div>
 <div class="phone"><div class="scr">
-<div class="sb"><span>9:41</span><span></span><i><svg width="15" height="10" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#0b0d0e"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="#0b0d0e"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="#0b0d0e"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#0b0d0e"/></svg><svg width="13" height="10" viewBox="0 0 15 11"><path d="M7.5 10.5l2.2-2.6a3.2 3.2 0 0 0-4.4 0z" fill="#0b0d0e"/><path d="M3.6 6.2a5.6 5.6 0 0 1 7.8 0M1.4 3.8a8.8 8.8 0 0 1 12.2 0" fill="none" stroke="#0b0d0e" stroke-width="1.6" stroke-linecap="round"/></svg><svg width="22" height="11" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="#0b0d0e" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#0b0d0e"/><path d="M23 4v4a2 2 0 0 0 0-4z" fill="#0b0d0e" opacity=".45"/></svg></i></div>
+<div class="sb"><span id="hTel">21:48</span><span></span><i><svg width="15" height="10" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#0b0d0e"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="#0b0d0e"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="#0b0d0e"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#0b0d0e"/></svg><svg width="13" height="10" viewBox="0 0 15 11"><path d="M7.5 10.5l2.2-2.6a3.2 3.2 0 0 0-4.4 0z" fill="#0b0d0e"/><path d="M3.6 6.2a5.6 5.6 0 0 1 7.8 0M1.4 3.8a8.8 8.8 0 0 1 12.2 0" fill="none" stroke="#0b0d0e" stroke-width="1.6" stroke-linecap="round"/></svg><svg width="22" height="11" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="#0b0d0e" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#0b0d0e"/><path d="M23 4v4a2 2 0 0 0 0-4z" fill="#0b0d0e" opacity=".45"/></svg></i></div>
 <div class="ph"><span class="av"><svg width="30" height="30"><use href="#logo"/></svg></span><div><b>Méana AI</b><span><span class="live">●</span> agent IA en ligne</span></div></div>
 <div class="msgs">
 <div class="miss"><i><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M3 3.5c0 5 4.5 9.5 9.5 9.5l1-2.5-3-1.5-1.2 1.3A7 7 0 0 1 5.7 6.7L7 5.5 5.5 2.5z"/><path d="M10 2l4 4M14 2l-4 4"/></svg></i><span><b>Appel manqué · 21 h 47</b>Vendeur en rendez-vous client</span></div>
 <div class="m ia">Bonsoir, ici Méana, l'assistante du <b style="color:#0e8f6e;font-weight:600">Garage Exemple</b>. Vous avez essayé de nous joindre, je peux vous aider ?</div>
 <div class="m cl">Oui, pour le Peugeot 3008 de Leboncoin. Il est dispo ?</div>
-<div class="m ia">Toujours disponible ! Vous avez un véhicule à reprendre ? Je peux vous proposer un essai samedi 10 h ou 14 h.</div>
-<div class="m cl">Une Clio 4 de 2016. Samedi 10 h c'est parfait.</div>
+<div class="m ia">Toujours disponible ! Vous avez un véhicule à reprendre ? Je peux vous proposer un essai samedi 10 h ou 14 h.</div>
+<div class="m cl">Une Clio 4 de 2016. Samedi 10 h c'est parfait.</div>
 <div class="done"><i><svg width="14" height="14" style="color:#fff"><use href="#ok"/></svg></i><div><b>Essai réservé</b> · fiche envoyée au vendeur</div></div>
+<div class="ty" aria-hidden="true"><i></i><i></i><i></i></div>
 </div>
-</div></div>
+<div class="call" aria-hidden="true">
+<div class="sb"><span>21:47</span><span></span><i><svg width="15" height="10" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#fff"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="#fff"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="#fff"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#fff"/></svg><svg width="13" height="10" viewBox="0 0 15 11"><path d="M7.5 10.5l2.2-2.6a3.2 3.2 0 0 0-4.4 0z" fill="#fff"/><path d="M3.6 6.2a5.6 5.6 0 0 1 7.8 0M1.4 3.8a8.8 8.8 0 0 1 12.2 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg><svg width="22" height="11" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="#fff" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#fff"/><path d="M23 4v4a2 2 0 0 0 0-4z" fill="#fff" opacity=".45"/></svg></i></div>
+<span class="ring"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21a8.5 8.5 0 0 1 17 0z"/></svg></span>
+<b>Julien M.</b><small>Peugeot 3008 · Leboncoin</small><span class="etat">Appel entrant…</span>
+<div class="keys"><span><i><svg width="24" height="24" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(135deg)"><path d="M3 3.5c0 5 4.5 9.5 9.5 9.5l1-2.5-3-1.5-1.2 1.3A7 7 0 0 1 5.7 6.7L7 5.5 5.5 2.5z"/></svg></i>Refuser</span><span><i><svg width="24" height="24" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3.5c0 5 4.5 9.5 9.5 9.5l1-2.5-3-1.5-1.2 1.3A7 7 0 0 1 5.7 6.7L7 5.5 5.5 2.5z"/></svg></i>Répondre</span></div>
+<div class="relay"><svg width="84" height="84"><use href="#logo"/></svg>Méana prend le relais</div>
+</div>
+</div><button class="replay" type="button"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v3h3"/></svg>Revoir</button></div>
 </div>
 </div></header>
 
@@ -440,5 +484,29 @@ footer{padding:72px 0 40px;border-top:1px solid var(--line);margin-top:96px}
 <script>{
 const els=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.12});els.forEach(el=>io.observe(el))}else els.forEach(el=>el.classList.add('in'));
+
+/* Animation du téléphone : jouée une fois quand il devient visible, puis sur « Revoir » */
+if(document.documentElement.classList.contains('an')){
+const $=q=>document.querySelector(q),phone=$('.phone'),scr=$('.scr'),etat=$('.etat'),ty=$('.ty'),toast=$('.toast'),replay=$('.replay'),heure=$('#hTel');
+const items=[...document.querySelectorAll('.msgs>div:not(.ty)')],kpi=$('#kEssais'),nb=kpi.querySelector('b'),row=$('#rJulien'),st=row.querySelector('.st');
+const fin={nb:nb.textContent,st:st.textContent};
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),step=n=>scr.className='scr s-'+n;
+const reset=()=>{step('ring');etat.textContent='Appel entrant…';heure.textContent='21:47';items.forEach(e=>e.classList.remove('in'));toast.classList.remove('in');replay.classList.remove('in');
+kpi.classList.remove('hit');row.classList.remove('hit');nb.textContent=fin.nb-1;st.textContent='● Nouvelle demande';st.className='st y'};
+const show=async(e,typing,pause)=>{if(typing){ty.style.top=e.offsetTop+'px';ty.classList.add('on');await wait(typing);ty.classList.remove('on')}e.classList.add('in');await wait(pause)};
+const play=async()=>{
+reset();phone.classList.add('vib');await wait(3600);
+phone.classList.remove('vib');step('miss');etat.textContent='Appel manqué';await wait(1300);
+step('relay');await wait(1500);
+step('chat');await wait(500);
+const [miss,m1,c1,m2,c2,done]=items;
+await show(miss,0,900);heure.textContent='21:48';
+await show(m1,1100,2200);await show(c1,0,1500);await show(m2,1300,2600);await show(c2,0,1200);await show(done,0,500);
+nb.textContent=fin.nb;st.textContent=fin.st;st.className='st g';kpi.classList.add('hit');row.classList.add('hit');toast.classList.add('in');
+await wait(1200);replay.classList.add('in')};
+reset();
+const vu=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){vu.disconnect();play()}},{threshold:.4});vu.observe(phone);
+replay.addEventListener('click',()=>{replay.blur();play()});
+}
 }</script>
 </body></html>
