@@ -210,14 +210,14 @@ footer{padding:72px 0 40px;border-top:1px solid var(--line);margin-top:96px}
 .sws{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px;font-size:14px}
 .sws span{display:flex;align-items:center;gap:8px}.sws i{width:26px;height:26px;border-radius:8px;border:1px solid var(--line)}
 /* Animation du téléphone : appel entrant, appel manqué, conversation */
-.call,.ty,.replay{display:none}
-.an .call{display:flex;flex-direction:column;align-items:center;position:absolute;inset:-1px;z-index:1;padding:88px 20px 44px;text-align:center;color:#fff;background:radial-gradient(90% 55% at 50% 22%,#14705a,transparent 75%),#071512;transition:transform .7s cubic-bezier(.7,0,.2,1),visibility 0s .7s}
-.call .sb{position:absolute;inset:0 0 auto;background:none;color:#fff}
+.incall,.ty,.replay{display:none}
+.an .incall{display:flex;flex-direction:column;align-items:center;position:absolute;inset:-1px;z-index:1;padding:88px 20px 44px;text-align:center;color:#fff;background:radial-gradient(90% 55% at 50% 22%,#14705a,transparent 75%),#071512;transition:transform .7s cubic-bezier(.7,0,.2,1),visibility 0s .7s}
+.incall .sb{position:absolute;inset:0 0 auto;background:none;color:#fff}
 .ring{position:relative;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:#1c8a6f;margin-bottom:22px}
 .ring::before,.ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #5fe0c3;opacity:0}
-.call b{font:700 21px/1.2 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}
-.call small{font-size:13px;line-height:1.4;color:#b9d6cd;margin-top:5px}
-.call .etat{margin-top:16px;font-size:13.5px;font-weight:600;color:#7fe9cf;transition:color .3s}
+.incall b{font:700 21px/1.2 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}
+.incall small{font-size:13px;line-height:1.4;color:#b9d6cd;margin-top:5px}
+.incall .etat{margin-top:16px;font-size:13.5px;font-weight:600;color:#7fe9cf;transition:color .3s}
 .keys{display:flex;justify-content:space-between;width:100%;max-width:196px;margin-top:auto;transition:opacity .35s}
 .keys span{display:grid;gap:7px;justify-items:center;font-size:11.5px;color:#d5e6e0}
 .keys i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#d4553f}.keys span+span i{background:#1fae7a}
@@ -230,7 +230,7 @@ footer{padding:72px 0 40px;border-top:1px solid var(--line);margin-top:96px}
 .an .scr.s-ring,.an .scr.s-miss{background:#071512}
 .s-miss .etat{color:#ff9d8b}.s-miss .keys{opacity:.25}
 .s-relay .relay{opacity:1}.s-relay .relay svg{transform:none}
-.an .s-chat .call{transform:translateY(-101%);visibility:hidden}.an .s-chat .relay{opacity:1}
+.an .s-chat .incall{transform:translateY(-101%);visibility:hidden}.an .s-chat .relay{opacity:1}
 .an .msgs{position:relative}
 .an .msgs>div:not(.ty){opacity:0;transform:translateY(10px) scale(.97)}
 .an .msgs>.m.ia{transform-origin:0 100%}.an .msgs>.m.cl{transform-origin:100% 100%}
@@ -329,7 +329,7 @@ footer{padding:72px 0 40px;border-top:1px solid var(--line);margin-top:96px}
 <div class="done"><i><svg width="14" height="14" style="color:#fff"><use href="#ok"/></svg></i><div><b>Essai réservé</b> · fiche envoyée au vendeur</div></div>
 <div class="ty" aria-hidden="true"><i></i><i></i><i></i></div>
 </div>
-<div class="call" aria-hidden="true">
+<div class="incall" aria-hidden="true">
 <div class="sb"><span>21:47</span><span></span><i><svg width="15" height="10" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#fff"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="#fff"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="#fff"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#fff"/></svg><svg width="13" height="10" viewBox="0 0 15 11"><path d="M7.5 10.5l2.2-2.6a3.2 3.2 0 0 0-4.4 0z" fill="#fff"/><path d="M3.6 6.2a5.6 5.6 0 0 1 7.8 0M1.4 3.8a8.8 8.8 0 0 1 12.2 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg><svg width="22" height="11" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="#fff" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#fff"/><path d="M23 4v4a2 2 0 0 0 0-4z" fill="#fff" opacity=".45"/></svg></i></div>
 <span class="ring"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21a8.5 8.5 0 0 1 17 0z"/></svg></span>
 <b>Julien M.</b><small>Peugeot 3008 · Leboncoin</small><span class="etat">Appel entrant…</span>
